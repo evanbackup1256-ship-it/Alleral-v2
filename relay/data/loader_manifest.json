@@ -1,0 +1,70 @@
+{
+  "ok": true,
+  "generatedAt": "2026-06-20T21:51:47Z",
+  "release": {
+    "loader": "8.12.0",
+    "core": "2.9.10",
+    "weao": "1.1",
+    "ui": "Linoria",
+    "commit": "7b2ddd9",
+    "updatedAt": "2026-06-20T21:50:53Z",
+    "updatePollSeconds": 120,
+    "autoUpdate": true,
+    "minLoader": "8.2.0",
+    "minCore": "2.7.0",
+    "analytics": "1.2",
+    "telemetry": "3.5",
+    "helpers": "1.8",
+    "security": "1.3",
+    "access": "1.1",
+    "uiVersion": "5.1.0"
+  },
+  "loader": "8.12.0",
+  "ui": "Linoria",
+  "uiVersion": "5.1.0",
+  "commit": "7b2ddd9",
+  "modules": [
+    {
+      "path": "bootstrap.luau",
+      "bytes": 8625,
+      "sha256": "2138238700ba70b8ecf1f3f7f1334047b00af4cb984ad318de97d77b77111022",
+      "versionMarker": null
+    },
+    {
+      "path": "loader.luau",
+      "bytes": 124540,
+      "sha256": "a7fd25ec06d76bfa81d853c94dfcb553bdcec99af8acb3fe70d90c69cbce062e",
+      "versionMarker": null
+    },
+    {
+      "path": "hub/core_base.luau",
+      "bytes": 39291,
+      "sha256": "7837d9b440a533c22d3bc3d848300d324b507457c908d47648af7806bbeadeb1",
+      "versionMarker": null
+    },
+    {
+      "path": "hub/core_ui.luau",
+      "bytes": 10888,
+      "sha256": "5c24c5f2a4a32eadfad826adecd488bc613cec95dce27941fca1ef81ca0ff514",
+      "versionMarker": null
+    },
+    {
+      "path": "hub/alleral_ui.luau",
+      "bytes": 29484,
+      "sha256": "d16d7f10dc41eedf010f5987dc095e1247881bd00838d1deed6e82cec4ea03a7",
+      "versionMarker": null
+    },
+    {
+      "path": "hub/core_hub_ui.luau",
+      "bytes": 107402,
+      "sha256": "55a91fd01ec71965131bd49c34e26a7a41b3ec78a0d1fb459524d3345166584b",
+      "versionMarker": null
+    },
+    {
+      "path": "cfg/release.json",
+      "bytes": 432,
+      "sha256": "ea9646a177e83e18d94553123c1b48b08a288c966853c4c9aa9c5d3b10fa929b",
+      "versionMarker": null
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "docs": "https://docs.weao.xyz",
+  "exploitsDocs": "https://docs.weao.xyz/weao-api-reference/exploits.md",
+  "userAgent": "WEAO-3PService",
+  "cacheSeconds": 300,
+  "proxy": {
+    "repo": "https://github.com/goodcurry/weao-proxy-api",
+    "base": ""
+  },
+  "paths": {
+    "allExploits": "/api/status/exploits",
+    "singleExploit": "/api/status/exploits/"
+  },
+  "bases": [
+    "https://weao.xyz",
+    "https://whatexpsare.online",
+    "https://whatexploitsaretra.sh",
+    "https://weao.gg"
+  ]
+}

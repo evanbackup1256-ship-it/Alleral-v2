@@ -1,0 +1,17 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.js
+
+# next
+/.next/
+/out/
+*.tsbuildinfo
+.DS_Store
+*.pem
+npm-debug.log*
+
+# typescript
+
+# legacy static bundle output (replaced by Next.js)
+/assets/app.js.map

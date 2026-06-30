@@ -1,0 +1,98 @@
+"use client";
+
+import clsx from "clsx";
+import { ChevronDown } from "lucide-react";
+import { useState } from "react";
+import { StatusPill } from "./StatusPill";
+import { FreshnessChip } from "./FreshnessChip";
+import { formatDisplayValue, resolveSyncStatus } from "@/lib/status/resolve";
+
+export function SyncMonitor({
+  sync,
+  dataUpdatedAt,
+  online,
+  relayError,
+}: {
+  sync?: { enabled?: boolean; autoStatus?: boolean; lastSyncAt?: string; lastError?: string };
+  dataUpdatedAt?: number;
+  online?: boolean;
+  relayError?: string | null;
+}) {
+  const [expanded, setExpanded] = useState(Boolean(sync?.lastError));
+  const syncKind = resolveSyncStatus(sync);
+  const rows = [
+    {
+      label: "Auto Sync",
+      kind: syncKind,
+      value: syncKind === "healthy" ? "Healthy" : syncKind === "syncing" ? "Syncing" : syncKind === "error" ? "Fault" : "Idle",
+      pulse: syncKind === "syncing",
+      detail: sync?.enabled ? (sync.autoStatus ? "Pulling script updates from GitHub" : "On but idle") : "Off in relay config",
+    },
+    {
+      label: "Relay",
+      kind: online === false ? ("offline" as const) : ("online" as const),
+      value: online === false ? "Unreachable" : "Online",
+      pulse: false,
+      detail: relayError || (online === false ? "Status API didn't respond" : "Up and taking requests"),
+    },
+    {
+      label: "Last Sync",
+      kind: "idle" as const,
+      value: formatDisplayValue(sync?.lastSyncAt ? new Date(sync.lastSyncAt).toLocaleString() : null),
+      pulse: false,
+      detail: sync?.lastSyncAt ? `Completed ${new Date(sync.lastSyncAt).toLocaleString()}` : "No successful sync recorded yet",
+    },
+    {
+      label: "Last Error",
+      kind: sync?.lastError ? ("error" as const) : ("healthy" as const),
+      value: sync?.lastError ? "Fault detected" : "None",
+      pulse: false,
+      detail: sync?.lastError || "No sync errors right now",
+    },
+  ] as const;
+
+  return (
+    <div className="obs-panel">
+      <div className="obs-panel-head">
+        <div>
+          <p className="obs-kicker">GitHub sync</p>
+          <h3 className="obs-title-sm">Relay sync</h3>
+        </div>
+        <FreshnessChip dataUpdatedAt={dataUpdatedAt} live />
+      </div>
+
+      <div className="mt-4 space-y-2">
+        {rows.map((row) => (
+          <div key={row.label} className="rounded-xl border border-border bg-bg-1 px-3 py-2.5">
+            <div className="flex items-center justify-between gap-3">
+              <span className="text-xs text-muted">{row.label}</span>
+              <div className="flex items-center gap-2">
+                <span className="text-xs font-medium text-text">{row.value}</span>
+                <StatusPill kind={row.kind} size="sm" pulse={row.pulse} />
+              </div>
+            </div>
+            <p className="mt-1.5 break-words text-[11px] leading-relaxed text-muted-2">{row.detail}</p>
+          </div>
+        ))}
+      </div>
+
+      {sync?.lastError ? (
+        <div className="mt-3">
+          <button
+            type="button"
+            onClick={() => setExpanded((v) => !v)}
+            className="flex w-full items-center justify-between rounded-xl border border-red-400/25 bg-red-400/8 px-3 py-2 text-left text-xs text-red-200 hover:bg-red-400/12"
+          >
+            <span>Full error payload</span>
+            <ChevronDown className={clsx("h-4 w-4 transition-transform", expanded && "rotate-180")} />
+          </button>
+          {expanded ? (
+            <pre className="error-reveal mt-2 max-h-40 overflow-auto rounded-xl border border-red-400/20 bg-bg-1 p-3 font-mono text-[11px] leading-relaxed text-red-100/90 whitespace-pre-wrap">
+              {sync.lastError}
+            </pre>
+          ) : null}
+        </div>
+      ) : null}
+    </div>
+  );
+}
